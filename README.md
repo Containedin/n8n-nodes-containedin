@@ -1,14 +1,18 @@
 # n8n-nodes-containedin
 
-Let's assume you want to run a Python script as part of an n8n workflow. Unfortunately you haven't got Python installed on the server running n8n.
+Run your tests or a script written by an AI model on a new Linux machine as part of your n8n workflow. We've built a community node, `n8n-nodes-containedin`, with an operation called `Run in a New Sandbox`. It runs your command, returns `stdout`, `stderr` and `exitCode` and deletes the machine even if the command fails.
 
-Using the `n8n-nodes-containedin` community node you can run the script in a ContainedIn sandbox. It takes about a second to start a new Linux machine with Python already installed. Once the script has finished the output and exit code are returned to your workflow and the machine is deleted, even if the script failed.
+[![The example workflow running in n8n: the tests of a repository pass in a new sandbox](https://raw.githubusercontent.com/Containedin/n8n-nodes-containedin/main/docs/demo.gif)](https://containedin.com/integrations/n8n?ref=n8n-readme)
 
-Of course, having Python installed on the server doesn't necessarily mean you'd want to run the script on it. Particularly if an AI model has just written it for you.
+You can also keep the same sandbox across a number of steps, run commands, read and write files and get a public URL for a port. If the workflow stops half way through we still delete the sandbox when its time limit expires.
+
+Have a look at the [demo and example workflow](https://containedin.com/integrations/n8n?ref=n8n-readme) to see how we run the tests for a Node.js application.
 
 ## Install
 
-In n8n, open **Settings > Community nodes > Install** and enter `n8n-nodes-containedin`. You need to be an owner or admin of the instance. n8n's guide: [Install community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
+As of n8n 3.0 you'll need to set `N8N_UNVERIFIED_PACKAGES_ENABLED=true` on your self-hosted instance of n8n. As an owner or admin open `Settings`, select `Community nodes`, click `Install` and enter `n8n-nodes-containedin`. As the node hasn't been verified by n8n you can't install it on n8n Cloud.
+
+n8n's guide: [Install community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 ## Credentials
 
@@ -95,7 +99,7 @@ ContainedIn records the commands you run (never their output) for 30 days, so th
 
 ## Compatibility
 
-Tested with n8n 3.7.6.
+Tested with n8n 3.7.9.
 
 ## Help
 
