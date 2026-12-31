@@ -1,0 +1,63 @@
+{
+	"name": "n8n-nodes-containedin",
+	"version": "0.1.0",
+	"description": "Run commands, scripts and agents in disposable ContainedIn sandboxes from your n8n workflows.",
+	"license": "MIT",
+	"homepage": "https://containedin.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"containedin",
+		"sandbox",
+		"code-execution",
+		"ai-agents"
+	],
+	"author": {
+		"name": "ContainedIn",
+		"email": "SpeakToUs@containedin.com",
+		"url": "https://containedin.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Containedin/n8n-nodes-containedin.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Containedin/feedback/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test test/*.test.mjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ContainedInApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/ContainedIn/ContainedIn.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.4",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

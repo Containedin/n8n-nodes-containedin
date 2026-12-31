@@ -1,0 +1,33 @@
+# Publishes to npm when a version tag (0.1.0) is pushed. n8n takes only packages published
+# this way, with provenance. npm knows this workflow as the package's Trusted Publisher,
+# so there is no npm token anywhere in this repository.
+name: Publish
+
+on:
+  push:
+    tags: ['*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: The tag is the package's version
+        run: test "$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm test
+      # The scripts it would run (lint, build) have just run.
+      - run: npm publish --ignore-scripts --provenance --access public

@@ -1,0 +1,15 @@
+{
+	"node": "n8n-nodes-containedin.containedIn",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Development", "AI"],
+	"subcategories": { "AI": ["Tools", "Root Nodes"] },
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/Containedin/n8n-nodes-containedin#credentials" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/Containedin/n8n-nodes-containedin#readme" }
+		]
+	}
+}
